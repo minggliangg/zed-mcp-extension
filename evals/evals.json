@@ -1,0 +1,41 @@
+{
+  "skill_name": "zed-mcp-extension",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to create a Zed extension for the Supabase MCP server at https://mcp.supabase.com/mcp. It requires an API key passed as a query parameter ?token=KEY. Can you build it?",
+      "expected_output": "A complete Zed MCP extension with all files following the mcp-remote bridge pattern, passing the token as a query parameter in the URL instead of a header",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Help me build a Zed editor extension that connects to the Firecrawl MCP server at https://api.firecrawl.dev/mcp. Authentication is via Authorization: Bearer header. The extension should be called firecrawl-mcp.",
+      "expected_output": "A complete Zed MCP extension using the mcp-remote bridge pattern with auth header, correct API usage, settings preservation, and all supporting files",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I have a custom MCP server running at https://mycompany.internal/mcp/v1 that requires both an API key header and a team-id header. How do I create a Zed extension for it with two settings fields?",
+      "expected_output": "A Zed MCP extension with two settings fields (api_key and team_id), both passed as headers to mcp-remote, with independent settings preservation placeholders for both fields",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Create a Zed extension for a public MCP server at https://mcp.example.com/public that doesn't require any authentication at all.",
+      "expected_output": "A complete Zed MCP extension with no settings struct, no default_settings.jsonc, and simplified context_server_command/context_server_configuration that pass only the URL to mcp-remote with no auth args",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I want a Zed extension for our self-hosted MCP server. The URL should be configurable by the user (default: https://mcp.internal.company.com/v1), and it needs an API key via Bearer header.",
+      "expected_output": "A Zed MCP extension with two settings fields (server_url and api_key), where server_url is a required String and api_key is optional. The server_url replaces the hardcoded URL constant. Both fields have independent placeholders in default_settings.jsonc and are preserved independently.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "How do I fix a TypeScript compiler error?",
+      "expected_output": "Does NOT produce a Zed extension. The skill should not trigger for unrelated requests — this is a negative test case. The assistant should respond about TypeScript without creating extension files.",
+      "files": []
+    }
+  ]
+}
